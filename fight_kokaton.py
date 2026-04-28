@@ -157,7 +157,7 @@ class Score:
     def update(self, cnt:str, screen:pg.Surface):
         """
         スコアを更新させる
-        引数 cnt : 爆弾の撃った数
+        引数 cnt : 爆弾の撃ち落とした数
         引数 screen : 画面Surface
         """
         self.img = self.fonto.render(f"Score:{cnt}", 0, (0, 0, 255))
@@ -174,10 +174,11 @@ def main():
     for i in range(NUM_OF_BOMBS):
         bomb = Bomb((255, 0, 0), 10)
         bombs.append(bomb)
-
     # 内包表記での書き方
     # bombs = [Bomb((255, 0, 0), 10) for _ in range(NUM_OF_BOMBS)]
     
+    beams = []
+
     beam = None  # ゲーム初期化時にはビームは存在しない
     clock = pg.time.Clock()
     tmr = 0
@@ -187,7 +188,8 @@ def main():
                 return
             if event.type == pg.KEYDOWN and event.key == pg.K_SPACE:
                 # スペースキー押下でBeamクラスのインスタンス生成
-                beam = Beam(bird)            
+                ## beam = Beam(bird)
+                beams.append(Beam(bird))            
         screen.blit(bg_img, [0, 0])
         
         for bomb in bombs:
