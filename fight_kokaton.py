@@ -140,12 +140,35 @@ class Bomb:
         self.rct.move_ip(self.vx, self.vy)
         screen.blit(self.img, self.rct)
 
+class Score:
+    """
+    スコアに関するクラス
+    """
+    def __init__(self):
+        """
+        スコアを表示させる
+        """
+        self.fonto = pg.font.SysFont(None, 30)
+        self.cnt = 0
+        self.img = self.fonto.render(f"Score:{self.cnt}", 0, (0, 0, 255))
+        self.rct = self.img.get_rect()
+        self.rct.center = (100, HEIGHT-50)
+
+    def update(self, cnt:str, screen:pg.Surface):
+        """
+        スコアを更新させる
+        引数 cnt : 爆弾の撃った数
+        引数 screen : 画面Surface
+        """
+        self.img = self.fonto.render(f"Score:{cnt}", 0, (0, 0, 255))
+        screen.blit(self.img, self.rct.center)
 
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))    
     bg_img = pg.image.load("fig/pg_bg.jpg")
     bird = Bird((300, 200))
+    score = Score()
     # bomb = Bomb((255, 0, 0), 10)
     bombs = []
     for i in range(NUM_OF_BOMBS):
@@ -184,8 +207,9 @@ def main():
                     beam = None
                     bombs[i] = None
                     bird.change_img(6, screen)  # 練習3:喜びエフェクト
+                    score.cnt += 1  # 爆弾を撃ち落としたスコア
                     pg.display.update()
-                    time.sleep(1)
+                    # time.sleep(1)
         bombs = [bomb for bomb in bombs if bomb is not None]    
         
         key_lst = pg.key.get_pressed()
@@ -193,7 +217,8 @@ def main():
         if beam is not None:
             beam.update(screen)  
         for bomb in bombs: 
-            bomb.update(screen)
+            bomb.update(screen)  # スコアアップデート
+        score.update(score.cnt,screen)
         pg.display.update()
         tmr += 1
         clock.tick(50)
